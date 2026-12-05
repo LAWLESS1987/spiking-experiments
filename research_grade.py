@@ -103,6 +103,17 @@ def load_json(path):
 
 
 # ---------------------------------------------------------------- R1 retractions
+def covers(entry, rel):
+    """Does an allow or record entry name this path? A file entry names exactly that file. A folder entry is
+    written with a trailing slash and names everything under it.
+
+    2026-12-05 (improvement loop, Codex finding C5): this was `rel == a or rel.startswith(a)`, so the entry
+    README.md was also satisfied by README.md.old.md. A record file could lose the withdrawn wording while a
+    similarly named copy kept L2 green, and such a copy could restate the wording with no citation.
+    """
+    return rel == entry or (entry.endswith("/") and rel.startswith(entry))
+
+
 def r1(root, rep):
     path = os.path.join(root, "docs", "RETRACTED.json")
     if not rep.check("R1.0 docs/RETRACTED.json exists and loads", os.path.isfile(path), path):
@@ -134,11 +145,11 @@ def r1(root, rep):
         for rx in pats:
             held = {a: False for a in records}
             for rel, text in texts.items():
-                ok_file = any(rel == a or rel.startswith(a) for a in allow)
+                ok_file = any(covers(a, rel) for a in allow)
                 if not rx.search(text):
                     continue
                 for a in records:
-                    if rel == a or rel.startswith(a):
+                    if covers(a, rel):
                         held[a] = True
                 if ok_file:
                     continue
@@ -262,7 +273,21 @@ def selftest(rep):
         w("docs/CORRECTIONS.md", "nothing here\n")
         rep.check("SELF.R1 ...the record file losing the wording turns R1 red (L2), the ledger alone is not enough",
                   fails(r1))
+        w("docs/CORRECTIONS.md.old.md", "X1: we said the moon is cheese. Wrong.\n")
+        rep.check("SELF.R1 ...a similarly NAMED file holding the wording does not stand in for the record: still red",
+                  fails(r1))
         w("docs/CORRECTIONS.md", "X1: we said the moon is cheese. Wrong.\n")
+        w("docs/CORRECTIONS.md.old.md", "We said the moon is cheese.\n")
+        rep.check("SELF.R1 ...and that similarly named file is not on the allow-list: restating it uncited is red",
+                  fails(r1))
+        w("docs/CORRECTIONS.md.old.md", "nothing here\n")
+        rep.check("SELF.R1 ...with the stray copy emptied and the record restored, green", not fails(r1))
+        folder = dict(entry, allow=entry["allow"] + ["archive/"], records=["docs/CORRECTIONS.md"])
+        w("archive/old/notes.md", "We said the moon is cheese.\n")
+        w("docs/RETRACTED.json", json.dumps({"window": 2, "coverage_floor": 1, "retractions": [folder]}))
+        rep.check("SELF.R1 ...a folder entry (trailing slash) still allows every file under it: green", not fails(r1))
+        w("archive/old/notes.md", "nothing here\n")
+        w("docs/RETRACTED.json", json.dumps({"window": 2, "coverage_floor": 1, "retractions": [entry]}))
         w("docs/RETRACTED.json", json.dumps({"window": 2, "coverage_floor": 1,
                                              "retractions": [dict(entry, patterns=["moon\\s+is\\s+chese"])]}))
         rep.check("SELF.R1 ...a typo'd pattern that fits no verbatim is a dead regex: red (L1)", fails(r1))

@@ -346,6 +346,14 @@ then checks this repository and prints what it examined:
 
 Passing means the results are auditable, not that they are true or that a rerun will match to the last digit.
 
+## Reading exp19’s saved responses (2026-12-16)
+
+The [retrospective comparison](docs/exp19_reader/README.md) asks how often one channel fired alone and
+identified just one scheduled group. The answer depends on which arm’s final assignment you use.
+It includes the original hit fractions, each paired event, gains and losses by seed, and every transition.
+This additional analysis is separate from the eighteen seeded results above. CI checks the archived replay
+without retraining. Run `python -I exp19_reader.py` and `python -I test_exp19_reader.py` with Python 3.10 or later.
+
 ## Corrections
 
 Each withdrawn sentence is quoted as it stood, with what is true beside it.

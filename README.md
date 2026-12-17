@@ -19,6 +19,13 @@ as hoped.
 
 ## Setup
 
+Use **CPython 3.12** for the complete pinned CPU environment. CI installs the
+wheels, checks dependencies, then runs a small offline simulation and lock test.
+Python 3.10 supports the standard-library checks and archived replay. Its isolated
+filelock check uses a legacy release with known advisories. Keep that release out
+of experiment environments. Brian2 2.10.1 and NumPy 2.5.2 require Python 3.12
+or newer.
+
 - snnTorch 1.0.0, PyTorch 2.14.1 (CPU), Brian2 2.10.1 — all open-source. Exact pins in
   `requirements.txt`.
 

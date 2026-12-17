@@ -1,6 +1,7 @@
 {
  "what": "Each result this repository states, the exact sentence where it stands, how it is reproduced, and whether it can be reproduced from this repository. Checked fail-closed by research_grade.py. The experiments need PyTorch, snnTorch and Brian2 (requirements.txt) and are not run in CI; 'custodian-run' means the author ran the shipped script, not that CI did.",
  "as_of": "2026-11-20",
+ "supplement": "2026-12-16. The as_of date covers the original eighteen results. SE-K19 is a post hoc replay of existing observations. CI checks this replay without running the experiments.",
  "claims": [
   {
    "id": "SE-K1",
@@ -196,6 +197,22 @@
    "data": [
     "exp19_out.txt",
     "exp19_weights.npz"
+   ]
+  },
+  {
+   "id": "SE-K19",
+   "claim": "The change in sole, uniquely assigned responses on the exp19 training traces depends on the final mapping used.",
+   "source": "docs/exp19_reader/README.md",
+   "exact": "Using each arm’s final assignment, the count rose from 2,966 to 3,008, with 498 gains and 456 losses.",
+   "reproduce": "python -I exp19_reader.py",
+   "reproduction_status": "custodian-run",
+   "limits": "Post hoc replay on 2026-12-16 of the archived exp19 training traces. Eight paired seeds with 480 volleys each, original 20 ms onset window. Assumes stable channel IDs. No new simulation or receiver, generalization or efficacy test.",
+   "data": [
+    "exp19_out.txt",
+    "exp19_weights.npz",
+    "docs/exp19_reader/responses.csv",
+    "docs/exp19_reader/pairs.csv",
+    "docs/exp19_reader/transitions.csv"
    ]
   }
  ]

@@ -21,3 +21,12 @@ jobs:
         run: python -I test_ledger_bridge.py
       - name: requirements files name an index for their +cpu pins (text check only; pip is not run)
         run: python -I test_requirements_index.py
+      - name: replay archived exp19 responses and verify mapping sensitivity (stdlib only)
+        run: python -I test_exp19_reader.py
+      - name: Install and exercise filelock in a private temporary directory
+        run: |
+          grep '^filelock==' requirements.txt > "$RUNNER_TEMP/filelock.txt"
+          # The last 3.10-compatible release has advisories. Limit it to this isolated test.
+          echo 'filelock==4.1.0 ; python_version < "3.11"' >> "$RUNNER_TEMP/filelock.txt"
+          python -m pip install --only-binary=:all: -r "$RUNNER_TEMP/filelock.txt"
+          python -I test_filelock.py

@@ -342,7 +342,9 @@ One portable file shared across these repositories. It drives each of its checks
 then checks this repository and prints what it examined:
 
 - **Claims** (`docs/CLAIMS_INDEX.json`): each result above, the exact sentence where it stands and the script that
-  reproduces it. All eighteen are `custodian-run`: the author ran the shipped, seeded scripts. CI does not, because
+  reproduces it. All nineteen are
+`custodian-run`: the author ran the shipped, seeded scripts. CI runs only the nineteenth, the exp19 reader. It does not
+run the other eighteen, because
   they need PyTorch, snnTorch and Brian2; it only checks that every script parses. Nine have their figures in a
   shipped log: exp3 run 3 (`controls/exp3_ctrl_sync_seed1.out`), exp11 (`exp11_out.txt`), exp12
   (`exp12_out.txt`) and exp14-19 (`exp14_out.txt` to `exp19_out.txt`; exp16 to exp19 also ship their weights).

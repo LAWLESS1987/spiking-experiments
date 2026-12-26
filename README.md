@@ -12,8 +12,8 @@ tags:
 # Spiking neural network experiments
 
 A small set of from-scratch spiking-neural-network experiments that run on a laptop CPU —
-no special hardware. Every learning experiment (exp3, exp5-exp12) had its pass/fail bar set before
-it ran; exp1 and exp2 are demonstrations with no bar (corrected 2026-11-09, SE-R2 in Corrections below).
+no special hardware. Every learning experiment (exp3, exp5-exp12, exp17-exp19) had its pass/fail bar set before
+it ran; exp14 and exp15 are nulls whose reading was fixed before they ran, and exp16 is descriptive only, with no bar (exp14-exp19 added to this list 2026-12-25); exp1 and exp2 are demonstrations with no bar (corrected 2026-11-09, SE-R2 in Corrections below).
 Nulls and failures are kept beside the successes, and the conclusions are reported as measured, not
 as hoped.
 
